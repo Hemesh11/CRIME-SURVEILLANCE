@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Video Stream</title>
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        img {
+            border: 3px solid #0f0;
+            max-width: 90%;
+            height: auto;
+        }
+        .info {
+            margin: 20px 0;
+            padding: 10px;
+            background: #222;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Video Stream Test</h1>
+    <div class="info">
+        <p><strong>Stream URL:</strong> <a href="http://localhost:5000/video_feed" style="color: #0f0;">http://localhost:5000/video_feed</a></p>
+        <p><strong>Status:</strong> <span id="status">Loading...</span></p>
+    </div>
+    
+    <img src="http://localhost:5000/video_feed" alt="Video Feed" id="videoFeed">
+    
+    <script>
+        const img = document.getElementById('videoFeed');
+        const status = document.getElementById('status');
+        
+        img.onload = function() {
+            status.textContent = '✅ Stream is working!';
+            status.style.color = '#0f0';
+        };
+        
+        img.onerror = function() {
+            status.textContent = '❌ Stream failed to load';
+            status.style.color = '#f00';
+        };
+    </script>
+</body>
+</html>

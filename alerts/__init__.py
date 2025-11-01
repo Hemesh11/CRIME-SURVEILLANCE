@@ -1,0 +1,3 @@
+"""
+Initialize alerts package
+"""

@@ -1,0 +1,100 @@
+# Core Deep Learning and Computer Vision
+torch>=2.0.0
+torchvision>=0.15.0
+tensorflow>=2.13.0
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+ultralytics>=8.0.0  # YOLOv8
+numpy>=1.24.0
+pillow>=10.0.0
+
+# Video and Image Processing
+imageio>=2.31.0
+imageio-ffmpeg>=0.4.9
+scikit-image>=0.21.0
+albumentations>=1.3.0
+
+# IoT and Hardware Communication
+RPi.GPIO>=0.7.1; platform_machine=="armv7l" or platform_machine=="aarch64"
+gpiozero>=2.0.0; platform_machine=="armv7l" or platform_machine=="aarch64"
+picamera>=1.13; platform_machine=="armv7l" or platform_machine=="aarch64"
+pyserial>=3.5
+adafruit-circuitpython-busdevice>=5.2.0
+adafruit-circuitpython-servokit>=1.3.0
+
+# Communication and Messaging
+paho-mqtt>=1.6.0
+requests>=2.31.0
+websockets>=11.0.0
+
+# Alert Systems
+twilio>=8.5.0  # SMS alerts
+sendgrid>=6.10.0  # Email via SendGrid
+# smtplib is a built-in Python module, no need to install
+email-validator>=2.0.0
+
+# Web Framework and API
+flask>=2.3.0
+flask-cors>=4.0.0
+flask-socketio>=5.3.0
+fastapi>=0.100.0
+uvicorn>=0.23.0
+python-multipart>=0.0.6
+jinja2>=3.1.2
+
+# Database
+pymongo>=4.4.0  # MongoDB
+motor>=3.2.0  # Async MongoDB
+pymysql>=1.1.0  # MySQL
+sqlalchemy>=2.0.0
+redis>=4.6.0
+
+# Cloud Storage
+boto3>=1.28.0  # AWS S3
+google-cloud-storage>=2.10.0  # GCP
+azure-storage-blob>=12.17.0  # Azure
+
+# Data Processing and Analysis
+pandas>=2.0.0
+scipy>=1.11.0
+scikit-learn>=1.3.0
+
+# Configuration and Environment
+pyyaml>=6.0.0
+python-dotenv>=1.0.0
+configparser>=6.0.0
+
+# Utilities
+python-dateutil>=2.8.0
+pytz>=2023.3
+tqdm>=4.65.0
+colorama>=0.4.6
+
+# Logging and Monitoring
+loguru>=0.7.0
+python-json-logger>=2.0.7
+
+# Security and Encryption
+cryptography>=41.0.0
+pycryptodome>=3.18.0
+bcrypt>=4.0.0
+pyjwt>=2.8.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-asyncio>=0.21.0
+mock>=5.1.0
+
+# Code Quality
+black>=23.7.0
+flake8>=6.0.0
+pylint>=2.17.0
+
+# Documentation
+mkdocs>=1.5.0
+mkdocs-material>=9.1.0
+
+# Miscellaneous
+click>=8.1.0  # CLI
+rich>=13.5.0  # Beautiful terminal output

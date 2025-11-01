@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Surveillance Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>🛡️ Smart Surveillance Dashboard</h1>
+            <div class="header-controls">
+                <div class="status-indicator" id="systemStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+                <button class="btn btn-primary" id="startBtn">Start System</button>
+                <button class="btn btn-danger" id="stopBtn">Stop System</button>
+                <button class="btn btn-secondary" id="resetBtn">Reset Stats</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <h3>Total Detections</h3>
+                    <p class="stat-value" id="totalDetections">0</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-content">
+                    <h3>Total Alerts</h3>
+                    <p class="stat-value" id="totalAlerts">0</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-content">
+                    <h3>System Uptime</h3>
+                    <p class="stat-value" id="uptime">00:00:00</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">🎥</div>
+                <div class="stat-content">
+                    <h3>FPS</h3>
+                    <p class="stat-value" id="fps">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Video Feed -->
+            <div class="card video-card">
+                <div class="card-header">
+                    <h2>📹 Live Camera Feed</h2>
+                    <div class="card-actions">
+                        <button class="icon-btn" id="fullscreenBtn" title="Fullscreen">⛶</button>
+                        <button class="icon-btn" id="snapshotBtn" title="Take Snapshot">📸</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="video-container" id="videoContainer">
+                        <img src="/video_feed" alt="Live Feed" id="videoFeed">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detections Panel -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>🎯 Current Detections</h2>
+                    <span class="badge" id="detectionCount">0</span>
+                </div>
+                <div class="card-body">
+                    <div class="detections-list" id="detectionsList">
+                        <p class="no-data">No detections</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sensors Panel -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>📡 IoT Sensors</h2>
+                </div>
+                <div class="card-body">
+                    <div class="sensors-grid">
+                        <div class="sensor-item">
+                            <span class="sensor-label">PIR Motion:</span>
+                            <span class="sensor-value" id="pirSensor">--</span>
+                        </div>
+                        <div class="sensor-item">
+                            <span class="sensor-label">Sound Level:</span>
+                            <span class="sensor-value" id="soundSensor">--</span>
+                        </div>
+                        <div class="sensor-item">
+                            <span class="sensor-label">Vibration:</span>
+                            <span class="sensor-value" id="vibrationSensor">--</span>
+                        </div>
+                        <div class="sensor-item">
+                            <span class="sensor-label">RFID:</span>
+                            <span class="sensor-value" id="rfidSensor">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts History -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>🚨 Alerts History</h2>
+                    <span class="badge" id="alertsCount">0</span>
+                </div>
+                <div class="card-body">
+                    <div class="alerts-list" id="alertsList">
+                        <p class="no-data">No alerts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart Section -->
+        <div class="chart-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2>📈 Detection Timeline</h2>
+                </div>
+                <div class="card-body">
+                    <canvas id="detectionChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Smart Surveillance System v1.0 | AI-Powered Security</p>
+            <p>Last Updated: <span id="lastUpdate">--</span></p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

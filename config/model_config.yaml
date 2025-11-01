@@ -1,0 +1,306 @@
+# AI Model Configuration
+
+# YOLOv8 Object Detection Configuration
+yolo:
+  model_variants:
+    nano:
+      weights: "yolov8n.pt"
+      input_size: 640
+      params_millions: 3.2
+      flops_billions: 8.7
+      speed_fps: 45
+      
+    small:
+      weights: "yolov8s.pt"
+      input_size: 640
+      params_millions: 11.2
+      flops_billions: 28.6
+      speed_fps: 35
+      
+    medium:
+      weights: "yolov8m.pt"
+      input_size: 640
+      params_millions: 25.9
+      flops_billions: 78.9
+      speed_fps: 25
+      
+  # Detection Classes (COCO dataset)
+  classes:
+    person: 0
+    bicycle: 1
+    car: 2
+    motorcycle: 3
+    bus: 5
+    truck: 7
+    knife: 43
+    bottle: 39
+    
+  # Custom Weapon Classes
+  weapon_classes:
+    gun: 100
+    rifle: 101
+    pistol: 102
+    knife: 103
+    baseball_bat: 104
+    
+  # Post-processing
+  nms_threshold: 0.45
+  confidence_threshold: 0.5
+  max_detections: 100
+  
+  # Tracking (DeepSORT)
+  tracking:
+    enabled: true
+    max_age: 30
+    min_hits: 3
+    iou_threshold: 0.3
+    
+# Violence Detection Model (3D-CNN)
+violence_detection:
+  architecture: "3D-CNN"
+  
+  model_specs:
+    input_shape: [16, 224, 224, 3]  # [frames, height, width, channels]
+    num_classes: 2  # Violence, Non-Violence
+    
+  layers:
+    - type: "Conv3D"
+      filters: 32
+      kernel_size: [3, 3, 3]
+      activation: "relu"
+      
+    - type: "MaxPooling3D"
+      pool_size: [2, 2, 2]
+      
+    - type: "Conv3D"
+      filters: 64
+      kernel_size: [3, 3, 3]
+      activation: "relu"
+      
+    - type: "MaxPooling3D"
+      pool_size: [2, 2, 2]
+      
+    - type: "Conv3D"
+      filters: 128
+      kernel_size: [3, 3, 3]
+      activation: "relu"
+      
+    - type: "GlobalAveragePooling3D"
+    
+    - type: "Dense"
+      units: 256
+      activation: "relu"
+      dropout: 0.5
+      
+    - type: "Dense"
+      units: 2
+      activation: "softmax"
+      
+  training:
+    optimizer: "adam"
+    learning_rate: 0.001
+    loss: "categorical_crossentropy"
+    batch_size: 8
+    epochs: 50
+    
+  preprocessing:
+    resize: [224, 224]
+    normalize: true
+    augmentation:
+      - "horizontal_flip"
+      - "rotation"
+      - "brightness"
+      
+# Activity Recognition (LSTM)
+activity_recognition:
+  architecture: "ConvLSTM"
+  
+  model_specs:
+    sequence_length: 30
+    feature_size: 2048  # From CNN feature extractor
+    num_classes: 10
+    
+  classes:
+    - "walking"
+    - "running"
+    - "fighting"
+    - "loitering"
+    - "falling"
+    - "vandalism"
+    - "theft"
+    - "normal"
+    - "crowding"
+    - "fleeing"
+    
+  layers:
+    - type: "LSTM"
+      units: 256
+      return_sequences: true
+      dropout: 0.3
+      
+    - type: "LSTM"
+      units: 128
+      return_sequences: false
+      dropout: 0.3
+      
+    - type: "Dense"
+      units: 64
+      activation: "relu"
+      
+    - type: "Dense"
+      units: 10
+      activation: "softmax"
+      
+# Anomaly Detection (Autoencoder)
+anomaly_detection:
+  architecture: "Autoencoder-LSTM"
+  
+  encoder:
+    - type: "LSTM"
+      units: 128
+      return_sequences: true
+      
+    - type: "LSTM"
+      units: 64
+      return_sequences: false
+      
+  decoder:
+    - type: "RepeatVector"
+      n: 30
+      
+    - type: "LSTM"
+      units: 64
+      return_sequences: true
+      
+    - type: "LSTM"
+      units: 128
+      return_sequences: true
+      
+    - type: "TimeDistributed"
+      layer: "Dense"
+      units: 2048
+      
+  training:
+    reconstruction_threshold: 0.1
+    contamination: 0.1
+    
+# Face Detection & Recognition
+face_detection:
+  enabled: true
+  backend: "retinaface"  # opencv, dlib, mtcnn, retinaface
+  
+  detection_confidence: 0.9
+  
+  # Privacy Mode
+  anonymization:
+    enabled: true
+    method: "blur"  # blur, pixelate, mask
+    blur_intensity: 51
+    
+# Pose Estimation (Optional)
+pose_estimation:
+  enabled: false
+  model: "mediapipe"  # mediapipe, openpose
+  confidence: 0.5
+  
+  # Suspicious Pose Detection
+  suspicious_poses:
+    - "hands_raised_threateningly"
+    - "weapon_holding_stance"
+    - "crawling"
+    - "lying_down"
+    
+# Model Ensemble Configuration
+ensemble:
+  enabled: true
+  strategy: "weighted_voting"
+  
+  weights:
+    yolo: 0.4
+    violence_cnn: 0.3
+    activity_lstm: 0.2
+    anomaly_ae: 0.1
+    
+# Training Configuration
+training:
+  # Data Augmentation
+  augmentation:
+    enabled: true
+    techniques:
+      - "horizontal_flip"
+      - "rotation"
+      - "zoom"
+      - "brightness"
+      - "noise"
+      
+  # Transfer Learning
+  transfer_learning:
+    enabled: true
+    freeze_layers: 20
+    fine_tune_epochs: 10
+    
+  # Hyperparameters
+  batch_size: 16
+  learning_rate: 0.001
+  optimizer: "adam"
+  early_stopping:
+    enabled: true
+    patience: 5
+    
+# Datasets
+datasets:
+  ucf_crime:
+    path: "datasets/UCF-Crime"
+    classes: 14
+    videos: 1900
+    
+  virat:
+    path: "datasets/VIRAT"
+    events: 23
+    videos: 329
+    
+  cctv_fights:
+    path: "datasets/CCTV-Fights"
+    classes: 2
+    videos: 1000
+    
+  weapon_detection:
+    path: "datasets/Weapons"
+    classes: 5
+    images: 5000
+    
+# Model Deployment
+deployment:
+  # Edge Optimization
+  edge_optimization:
+    quantization: true
+    pruning: false
+    tensorrt: false
+    onnx_export: true
+    
+  # Model Serving
+  serving:
+    framework: "pytorch"
+    batch_size: 1
+    max_latency_ms: 100
+    
+# Performance Metrics
+metrics:
+  classification:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "confusion_matrix"
+    
+  detection:
+    - "mAP"
+    - "precision"
+    - "recall"
+    - "IoU"
+    
+  system:
+    - "fps"
+    - "latency"
+    - "throughput"
+    - "memory_usage"

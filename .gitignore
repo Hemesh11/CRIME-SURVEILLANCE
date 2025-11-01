@@ -1,0 +1,102 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+ENV/
+env/
+
+# PyTorch
+*.pth
+*.pt
+!yolov8*.pt
+
+# TensorFlow
+*.h5
+*.pb
+saved_models/
+checkpoints/
+
+# Logs
+logs/
+*.log
+
+# Event recordings
+events/
+*.mp4
+*.avi
+
+# Datasets (large files)
+datasets/COCO/
+datasets/UCF-Crime/
+datasets/VIRAT/
+datasets/CCTV-Fights/
+datasets/weapons/
+*.zip
+*.tar.gz
+
+# Configuration (sensitive)
+config/config.yaml
+config/*_local.yaml
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Model weights (except YOLO)
+models/violence_detection/weights/*.pth
+models/anomaly_detection/weights/*.h5
+!models/yolo/weights/.gitkeep
+!models/violence_detection/weights/.gitkeep
+!models/anomaly_detection/weights/.gitkeep
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Credentials
+*.key
+*.pem
+credentials.json
+service_account.json

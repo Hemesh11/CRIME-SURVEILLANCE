@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Direct Video Test</title>
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            font-family: Arial;
+            padding: 20px;
+        }
+        img {
+            width: 100%;
+            max-width: 800px;
+            border: 3px solid #0f0;
+        }
+        .info {
+            background: #222;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .status {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        .success { color: #0f0; }
+        .error { color: #f00; }
+        .warning { color: #ff0; }
+    </style>
+</head>
+<body>
+    <h1>🎥 Direct Video Stream Test</h1>
+    
+    <div class="info">
+        <div class="status" id="status">⏳ Loading...</div>
+        <div>
+            <strong>Stream URL:</strong> 
+            <a href="http://localhost:5000/video_feed" target="_blank" style="color: #0ff;">
+                http://localhost:5000/video_feed
+            </a>
+        </div>
+        <div id="serverCheck"></div>
+    </div>
+
+    <h2>Video Feed:</h2>
+    <img id="video" src="http://localhost:5000/video_feed" alt="Video Stream">
+    
+    <div class="info">
+        <h3>Debug Info:</h3>
+        <div id="debug"></div>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const status = document.getElementById('status');
+        const debug = document.getElementById('debug');
+        const serverCheck = document.getElementById('serverCheck');
+        
+        let loadStartTime = Date.now();
+        
+        // Check if server is running
+        fetch('http://localhost:5000/api/status')
+            .then(r => r.json())
+            .then(data => {
+                serverCheck.innerHTML = '<div style="color: #0f0;">✅ Server is running</div>';
+                serverCheck.innerHTML += '<div>System: ' + (data.system_running ? 'Running' : 'Stopped') + '</div>';
+            })
+            .catch(e => {
+                serverCheck.innerHTML = '<div style="color: #f00;">❌ Server not accessible</div>';
+            });
+        
+        video.onload = function() {
+            const loadTime = ((Date.now() - loadStartTime) / 1000).toFixed(2);
+            status.textContent = '✅ Stream loaded in ' + loadTime + 's';
+            status.className = 'status success';
+            debug.innerHTML = `
+                <div>✅ Image loaded successfully</div>
+                <div>Natural Width: ${video.naturalWidth}px</div>
+                <div>Natural Height: ${video.naturalHeight}px</div>
+                <div>Current Width: ${video.width}px</div>
+                <div>Current Height: ${video.height}px</div>
+                <div>Complete: ${video.complete}</div>
+            `;
+        };
+        
+        video.onerror = function(e) {
+            status.textContent = '❌ Stream failed to load';
+            status.className = 'status error';
+            debug.innerHTML = `
+                <div style="color: #f00;">Error loading video stream!</div>
+                <div>Error event: ${e.type}</div>
+                <div>Check console (F12) for details</div>
+                <div><strong>Possible causes:</strong></div>
+                <div>1. Server not running</div>
+                <div>2. Video stream endpoint not working</div>
+                <div>3. Browser blocking the stream</div>
+            `;
+            console.error('Video error:', e);
+        };
+        
+        // Timeout check
+        setTimeout(() => {
+            if (!video.complete || video.naturalWidth === 0) {
+                status.textContent = '⚠️ Stream taking too long...';
+                status.className = 'status warning';
+                debug.innerHTML += '<div style="color: #ff0;">Stream is loading slowly. Check server logs.</div>';
+            }
+        }, 5000);
+        
+        // Log to console
+        console.log('Video element:', video);
+        console.log('Video src:', video.src);
+        console.log('Current time:', new Date().toLocaleTimeString());
+    </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+"""
+Initialize fusion package
+"""
